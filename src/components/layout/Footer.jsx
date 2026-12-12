@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import logoSrc from '../../assets/icons/logo@2x.png';
 import { contactInfo, socialLinks } from '../../data/contact';
 import { footerNavigation } from '../../data/navigation';
+import { featuredProductHighlights } from '../../data/products';
 import './Footer.css';
 
 export default function Footer() {
@@ -20,11 +21,18 @@ export default function Footer() {
             <Link to="/" aria-label="Soukhya Tech — Home" className="footer__logo-link">
               <img src={logoSrc} alt="Soukhya Tech" className="footer__logo" width="130" height="36" />
             </Link>
-            <p className="footer__tagline">
-              Intelligent Earth-Pit Monitoring System (IES)
-              <br />
-              Securing Assets, Protecting People, Driving Efficiency...
-            </p>
+            <div className="footer__brand-products">
+              {featuredProductHighlights.map((product) => (
+                <Link
+                  key={product.id}
+                  to={product.to}
+                  className={`footer__brand-product footer__brand-product--${product.accent}`}
+                >
+                  <span className="footer__brand-product-name">{product.name}</span>
+                  <span className="footer__brand-product-tagline">{product.taglineBase}....</span>
+                </Link>
+              ))}
+            </div>
             
             <div className="footer__direct-channels">
               <a href={`tel:${contactInfo.phone.replace(/\s/g, '')}`} className="footer__channel-item">

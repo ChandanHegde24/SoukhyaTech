@@ -19,13 +19,6 @@ export const footerNavigation = [
     ],
   },
   {
-    label: 'Products',
-    links: [
-      { to: '/product#ies', label: 'Intelligent Earth-Pit Monitoring System (I-ES)' },
-      { to: '/product#soukhya-vision', label: 'Soukhya Vision' },
-    ],
-  },
-  {
     label: 'Services',
     links: [
       { to: '/services#service-it-audit', label: 'IT Audit & Advisory' },

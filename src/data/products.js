@@ -219,3 +219,21 @@ export const soukhyaVisionContent = {
   },
 };
 
+export const featuredProductHighlights = [
+  {
+    id: 'ies',
+    name: 'Intelligent Earth-Pit Monitoring System (I-ES)',
+    taglineBase: 'Securing Assets, Protecting People, Driving Efficiency',
+    to: '/product#ies',
+    accent: 'blue',
+  },
+  {
+    id: 'soukhya-vision',
+    name: 'Soukhya Vision',
+    taglineBase: 'Transforming Video into Intelligence, Enhancing Safety, Driving Operational Excellence',
+    to: '/product#soukhya-vision',
+    accent: 'cyan',
+  },
+];
+
+

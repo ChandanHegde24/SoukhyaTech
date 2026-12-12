@@ -5,7 +5,6 @@ import { contactInfo } from '../../data/contact';
 
 export default function ContactHero({
   title = 'Contact',
-  tagline = contactInfo.tagline,
   phone = contactInfo.phone,
 }) {
   return (
@@ -22,10 +21,6 @@ export default function ContactHero({
               <h1 id="contact-title" className="heading-display contact-hero__heading">
                 {title}
               </h1>
-
-              <p className="contact-hero__tagline">
-                {tagline}
-              </p>
 
               <p className="contact-hero__prompt">
                 CONTACT A SOUKHYA TECH EXPERT TODAY AT{' '}
