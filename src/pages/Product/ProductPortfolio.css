@@ -1,0 +1,804 @@
+/* ============================================================
+   SOUKHYA TECH — UNIFIED TWO-PRODUCT SHOWCASE DESIGN SYSTEM
+   Shared across Product 01 (I-ES) & Product 02 (Soukhya Vision)
+   Palette: Midnight Aurora (#182B62, #3563FF, #18C8E8, #19B879, #EFF5FB, #FFFFFF)
+   ============================================================ */
+
+.product-chapter {
+  position: relative;
+  width: 100%;
+  padding: 76px 0 84px;
+  border-bottom: 1px solid var(--soft-border, #D7E2EF);
+  overflow: hidden;
+  scroll-margin-top: calc(var(--navbar-height, 76px) + 12px);
+}
+
+.product-chapter--ice {
+  background-color: var(--ice-white, #EFF5FB);
+  background-image:
+    radial-gradient(circle at 82% 20%, rgba(53, 99, 255, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 18% 80%, rgba(24, 200, 232, 0.04) 0%, transparent 45%);
+}
+
+.product-chapter--white {
+  background-color: var(--pure-white, #FFFFFF);
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(24, 200, 232, 0.045) 0%, transparent 45%),
+    radial-gradient(circle at 82% 80%, rgba(53, 99, 255, 0.04) 0%, transparent 45%);
+}
+
+.product-chapter__container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 5vw, 64px);
+}
+
+/* ------------------------------------------------------------
+   1. UNIFIED HERO SHOWCASE SPLIT (EQUAL PROPORTIONS)
+   ------------------------------------------------------------ */
+.product-chapter__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: center;
+}
+
+.product-chapter__hero--image-right .product-chapter__copy {
+  order: 0;
+}
+.product-chapter__hero--image-right .product-chapter__media-col {
+  order: 1;
+}
+
+.product-chapter__hero--image-left .product-chapter__media-col {
+  order: 0;
+}
+.product-chapter__hero--image-left .product-chapter__copy {
+  order: 1;
+}
+
+.product-chapter__media-col {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Consistent 16:9 Visual Frame */
+.product-chapter__media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-xl, 16px);
+  border: 1px solid var(--soft-border, #D7E2EF);
+  background: var(--pure-white, #FFFFFF);
+  box-shadow: 0 18px 44px rgba(8, 20, 38, 0.09);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-chapter__media:hover {
+  transform: translateY(-4px);
+  border-color: rgba(53, 99, 255, 0.35);
+  box-shadow: 0 24px 52px rgba(8, 20, 38, 0.12);
+}
+
+.product-chapter__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-chapter__media:hover img {
+  transform: scale(1.025);
+}
+
+/* Identical Typography Column */
+.product-chapter__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  max-width: 640px;
+}
+
+.product-chapter__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--royal-indigo, #182B62);
+  background: rgba(53, 99, 255, 0.07);
+  border: 1px solid rgba(53, 99, 255, 0.18);
+  padding: 5px 14px;
+  border-radius: 9999px;
+  width: fit-content;
+}
+
+.product-chapter__eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--electric-blue, #3563FF);
+  box-shadow: 0 0 8px rgba(53, 99, 255, 0.65);
+}
+
+.product-chapter--white .product-chapter__eyebrow {
+  background: rgba(24, 200, 232, 0.1);
+  border-color: rgba(24, 200, 232, 0.32);
+}
+
+.product-chapter--white .product-chapter__eyebrow-dot {
+  background: var(--aurora-cyan, #18C8E8);
+  box-shadow: 0 0 8px rgba(24, 200, 232, 0.75);
+}
+
+.product-chapter__title {
+  margin: 4px 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 2.85vw, 2.65rem);
+  font-weight: 750;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--royal-indigo, #182B62);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.product-chapter__tagline {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+  font-weight: 700;
+  color: var(--electric-blue, #3563FF);
+  line-height: 1.32;
+  max-width: 100%;
+}
+
+.product-chapter__category {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.975rem;
+  font-weight: 600;
+  color: var(--royal-indigo, #182B62);
+  line-height: 1.45;
+  max-width: 100%;
+}
+
+.product-chapter__meta {
+  margin: 2px 0 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--slate-text, #63748A);
+  max-width: 100%;
+}
+
+.product-chapter__desc {
+  margin: 4px 0 0;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.72;
+  color: var(--slate-text, #63748A);
+  max-width: 100%;
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+.product-chapter__overview {
+  margin-top: 8px;
+  padding-left: 18px;
+  border-left: 3px solid var(--electric-blue, #3563FF);
+}
+
+.product-chapter__overview-title {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--heading-color, #182B62);
+}
+
+.product-chapter__overview-text {
+  margin: 0;
+  font-size: var(--text-sm, 0.9375rem);
+  line-height: 1.65;
+  color: var(--slate-text, #63748A);
+  max-width: 100%;
+}
+
+/* ------------------------------------------------------------
+   2. SHARED DETAIL SUBSECTIONS (NO NESTED CARDS)
+   ------------------------------------------------------------ */
+.product-chapter__subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 38px;
+  border-top: 1px solid var(--soft-border, #D7E2EF);
+}
+
+.product-chapter__subhead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.product-chapter__subtitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  font-weight: 700;
+  color: var(--royal-indigo, #182B62);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+/* Secondary Split Row (e.g., I-ES Functions & App Visual) */
+.product-chapter__split-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: center;
+}
+
+/* ------------------------------------------------------------
+   3. SHARED 2-COLUMN ICON & TEXT FEATURE LIST (ZERO CARDS)
+   ------------------------------------------------------------ */
+.product-chapter__feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(28px, 4.5vw, 60px);
+  row-gap: 0;
+}
+
+.product-chapter__feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(215, 226, 239, 0.8);
+}
+
+.product-chapter__feature-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(53, 99, 255, 0.08);
+  color: var(--electric-blue, #3563FF);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.product-chapter__feature-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.product-chapter__feature-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.product-chapter__feature-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--royal-indigo, #182B62);
+  line-height: 1.3;
+}
+
+.product-chapter__feature-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--slate-text, #63748A);
+  max-width: 100%;
+}
+
+/* Single-Column Check List (I-ES Functions) */
+.product-chapter__check-intro {
+  margin: 0 0 10px;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--heading-color, #182B62);
+}
+
+.product-chapter__check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.product-chapter__check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(215, 226, 239, 0.78);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--slate-text, #63748A);
+}
+
+.product-chapter__check-item:last-child {
+  border-bottom: none;
+}
+
+.product-chapter__check-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(25, 184, 121, 0.14);
+  color: var(--emerald-green, #19B879);
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.product-chapter__check-text {
+  color: var(--text-primary, #081426);
+  font-weight: 500;
+}
+
+/* ------------------------------------------------------------
+   4. SOUKHYA VISION DEPLOYMENT ENVIRONMENTS (CLEAN ICON-LED GRID)
+   ------------------------------------------------------------ */
+.product-chapter__environments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--ice-white, #EFF5FB);
+  border: 1px solid var(--soft-border, #D7E2EF);
+  border-radius: var(--radius-lg, 14px);
+  overflow: hidden;
+}
+
+.product-chapter__env-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px 20px;
+  border-right: 1px solid var(--soft-border, #D7E2EF);
+  transition: background-color 240ms ease;
+}
+
+.product-chapter__env-item:last-child {
+  border-right: none;
+}
+
+.product-chapter__env-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #3563FF, #18C8E8);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.product-chapter__env-item:hover {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.product-chapter__env-item:hover::before {
+  opacity: 1;
+}
+
+.product-chapter__env-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--pure-white, #FFFFFF);
+  border: 1px solid rgba(24, 43, 98, 0.12);
+  color: var(--royal-indigo, #182B62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  transition: color 240ms ease, border-color 240ms ease, background-color 240ms ease, transform 240ms ease;
+}
+
+.product-chapter__env-item:hover .product-chapter__env-icon {
+  color: var(--electric-blue, #3563FF);
+  border-color: rgba(24, 200, 232, 0.55);
+  background: rgba(53, 99, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+.product-chapter__env-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--royal-indigo, #182B62);
+  line-height: 1.3;
+  transition: color 220ms ease;
+}
+
+.product-chapter__env-item:hover .product-chapter__env-title {
+  color: var(--electric-blue, #3563FF);
+}
+
+.product-chapter__env-desc {
+  margin: 0;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: var(--slate-text, #63748A);
+  text-align: left;
+  max-width: 100%;
+}
+
+/* ------------------------------------------------------------
+   5. UNIFIED CONNECTED ARCHITECTURE / FLOW DIAGRAM
+   ------------------------------------------------------------ */
+.product-chapter__diagram {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(26px, 3.2vw, 38px) clamp(20px, 3vw, 38px);
+  background: linear-gradient(135deg, #081426 0%, #182B62 100%);
+  border-radius: var(--radius-xl, 16px);
+  overflow: hidden;
+}
+
+.product-chapter__diagram-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 6px 8px;
+}
+
+.product-chapter__diagram-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(24, 200, 232, 0.14);
+  border: 1px solid rgba(24, 200, 232, 0.42);
+  color: var(--aurora-cyan, #18C8E8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.product-chapter__diagram-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--pure-white, #FFFFFF);
+  line-height: 1.25;
+}
+
+.product-chapter__diagram-sub {
+  font-size: 0.875rem;
+  color: rgba(239, 245, 251, 0.84);
+  line-height: 1.4;
+}
+
+.product-chapter__diagram-arrow {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--aurora-cyan, #18C8E8);
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------
+   6. SHARED HORIZONTAL KEY BENEFITS (ICON + TEXT, NO CARDS)
+   ------------------------------------------------------------ */
+.product-chapter__benefits-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 32px;
+}
+
+.product-chapter__benefit-point {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.product-chapter__benefit-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(25, 184, 121, 0.12);
+  color: var(--emerald-green, #19B879);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-chapter__benefit-label {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--heading-color, #182B62);
+  line-height: 1.35;
+}
+
+/* ------------------------------------------------------------
+   7. IDENTICAL PRODUCT ENQUIRY CTA STRIP
+   ------------------------------------------------------------ */
+.product-chapter__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 38px;
+  border-top: 1px solid var(--soft-border, #D7E2EF);
+}
+
+.product-chapter__cta-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.product-chapter__cta-heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
+  font-weight: 750;
+  color: var(--royal-indigo, #182B62);
+  line-height: 1.22;
+}
+
+.product-chapter__cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   UNIFIED RESPONSIVE RULES (1920px -> 320px)
+   ============================================================ */
+@media (max-width: 1120px) {
+  .product-chapter {
+    padding: 58px 0 68px;
+  }
+
+  .product-chapter__environments {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .product-chapter__env-item {
+    border-bottom: 1px solid var(--soft-border, #D7E2EF);
+  }
+
+  .product-chapter__env-item:nth-child(3n) {
+    border-right: none;
+  }
+
+  .product-chapter__env-item:nth-child(n + 4) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .product-chapter__hero,
+  .product-chapter__split-row {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  /* Strictly Image First, Heading & Content Below on Mobile/Tablet */
+  .product-chapter__hero .product-chapter__media-col,
+  .product-chapter__split-row .product-chapter__media-col {
+    order: -1 !important;
+  }
+
+  .product-chapter__hero .product-chapter__copy,
+  .product-chapter__split-row .product-chapter__copy {
+    order: 1 !important;
+    max-width: 100%;
+  }
+
+  .product-chapter__feature-list {
+    grid-template-columns: 1fr;
+  }
+
+  .product-chapter__benefits-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-chapter__diagram {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .product-chapter__diagram-arrow {
+    transform: rotate(90deg);
+    padding: 2px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-chapter {
+    padding: 48px 0 56px;
+  }
+
+  .product-chapter__environments {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-chapter__env-item:nth-child(3n) {
+    border-right: 1px solid var(--soft-border, #D7E2EF);
+  }
+
+  .product-chapter__env-item:nth-child(2n),
+  .product-chapter__env-item:last-child {
+    border-right: none;
+  }
+
+  .product-chapter__env-item:nth-child(n + 4) {
+    border-bottom: 1px solid var(--soft-border, #D7E2EF);
+  }
+
+  .product-chapter__env-item:last-child {
+    grid-column: span 2;
+    border-bottom: none;
+  }
+
+  .product-chapter__cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .product-chapter__cta-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .product-chapter__benefits-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .product-chapter__cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .product-chapter__cta-actions .btn {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    height: auto;
+    min-height: 48px;
+    padding: 12px 18px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .product-chapter {
+    padding: 40px 0 48px;
+  }
+
+  .product-chapter__environments {
+    grid-template-columns: 1fr;
+  }
+
+  .product-chapter__env-item,
+  .product-chapter__env-item:nth-child(3n) {
+    border-right: none;
+    border-bottom: 1px solid var(--soft-border, #D7E2EF);
+  }
+
+  .product-chapter__env-item:last-child {
+    grid-column: span 1;
+    border-bottom: none;
+  }
+
+  .product-chapter__diagram {
+    padding: 22px 14px;
+  }
+}
+
+.product-chapter__eyebrow-dot {
+  animation: product-signal-pulse 3s ease-in-out infinite;
+}
+
+@keyframes product-signal-pulse {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+.product-chapter__feature-icon,
+.product-chapter__benefit-icon {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 220ms ease,
+              border-color 220ms ease;
+}
+
+.product-chapter__feature-item:hover .product-chapter__feature-icon,
+.product-chapter__benefit-point:hover .product-chapter__benefit-icon {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.product-chapter__diagram-arrow svg {
+  animation: arch-flow-nudge 2.4s ease-in-out var(--arrow-delay, 0s) infinite;
+}
+
+@keyframes arch-flow-nudge {
+  0%, 100% {
+    opacity: 0.65;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-chapter__media,
+  .product-chapter__media img,
+  .product-chapter__env-icon,
+  .product-chapter__eyebrow-dot,
+  .product-chapter__diagram-arrow svg,
+  .product-chapter__feature-icon,
+  .product-chapter__benefit-icon {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

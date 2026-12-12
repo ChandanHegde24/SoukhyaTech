@@ -1,0 +1,173 @@
+/* ============================================================
+   PRODUCT PAGE STYLES — Editorial Showcase Architecture
+   ============================================================ */
+
+.product-page {
+  position: relative;
+  width: 100%;
+  overflow-x: hidden;
+  background: #FFFFFF;
+}
+
+/* ------------------------------------------------------------
+   1. EDITORIAL PRODUCT HERO SECTION
+   ------------------------------------------------------------ */
+.product-hero {
+  position: relative;
+  min-height: auto;
+  padding: var(--hero-nav-offset) 0 clamp(32px, 4.5vw, 48px);
+  background: linear-gradient(180deg, #FFFFFF 0%, #EFF5FB 90%, #EFF5FB 100%);
+  border-bottom: 1px solid var(--border-color);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.product-hero__bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(53, 99, 255, 0.07) 1px, transparent 0),
+    linear-gradient(90deg, rgba(53, 99, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(rgba(53, 99, 255, 0.02) 1px, transparent 1px);
+  background-size: 32px 32px, 64px 64px, 64px 64px;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.product-hero__bg-ambient {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 650px;
+  height: 650px;
+  background:
+    radial-gradient(circle at 60% 40%, rgba(53, 99, 255, 0.09) 0%, transparent 60%),
+    radial-gradient(circle at 20% 80%, rgba(24, 200, 232, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(25, 184, 121, 0.05) 0%, transparent 40%);
+  border-radius: 50%;
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.product-hero__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  padding-left: max(clamp(1.25rem, 3.5vw, 3.5rem), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(1.25rem, 3.5vw, 3.5rem), env(safe-area-inset-right, 0px));
+  box-sizing: border-box;
+}
+
+.product-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 820px);
+  align-items: start;
+  width: 100%;
+}
+
+.product-hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vw, 16px);
+  max-width: 780px;
+  width: 100%;
+}
+
+.product-hero__heading {
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 750;
+  line-height: 1.15;
+  color: var(--heading-color);
+  letter-spacing: -0.025em;
+  margin: var(--space-2) 0 var(--space-3);
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.product-hero__desc {
+  color: var(--text-secondary);
+  font-size: clamp(15px, 1.2vw, 19px);
+  line-height: 1.62;
+  max-width: 680px;
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+/* Inline Editorial Product Index Links */
+.product-hero__index {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--soft-border, #D7E2EF);
+}
+
+.product-hero__index-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--royal-indigo, #182B62);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.product-hero__index-link:hover {
+  color: var(--electric-blue, #3563FF);
+}
+
+.product-hero__index-sep {
+  color: var(--border-medium, #C5D3E4);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .product-hero {
+    padding: var(--hero-nav-offset) 0 clamp(24px, 6vw, 36px);
+  }
+
+  .product-hero__grid,
+  .product-hero__content {
+    justify-items: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .product-hero__heading {
+    font-size: clamp(1.85rem, 6.8vw, 2.45rem);
+    line-height: 1.18;
+  }
+
+  .product-hero__desc {
+    font-size: 15px;
+    line-height: 1.58;
+    text-align: center;
+  }
+
+  .product-hero__index {
+    justify-content: center;
+  }
+
+  .product-hero__index-sep {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .product-hero__heading {
+    font-size: clamp(1.65rem, 7.5vw, 1.85rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .product-hero {
+    padding: calc(var(--hero-nav-offset) * 0.9) 0 var(--space-8);
+  }
+}

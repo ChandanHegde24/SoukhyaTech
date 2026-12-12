@@ -1,4 +1,9 @@
-// Home Page Static Content & Hero Slides
+// Centralized Home Page Content: Hero Slides & Core Offering Cards
+import earthPitImg from '../assets/images/IES product.webp';
+import digitalIntelImg from '../assets/images/digital-intelligence.webp';
+import docImg from '../assets/images/digital operating center.webp';
+import soukhyaVisionImg from '../assets/images/soukhya-vision.webp';
+import soukhyaVisionImg720 from '../assets/images/soukhya-vision-720.webp';
 
 export const heroSlides = [
   {
@@ -25,50 +30,48 @@ export const heroSlides = [
   },
 ];
 
-export const homeIntroHeading =
-  'We engineer integrated IoT and IIoT platforms that bring devices, data, and decision intelligence together. Our goal is to improve operational efficiency, enable predictive insights, and support meaningful digital transformation across industries.';
-
-export const homeHardwareIntro =
-  'We specialize in developing IoT and IIoT hardware solutions that are designed to operate efficiently in real-world environments. Our products enable organizations to collect live operational data, automate processes, reduce downtime, and improve decision-making through connected intelligence.';
-
-export const featuredOfferings = [
+// Core 4 Home Offering Cards (Strict Approved Order)
+export const homeOfferings = [
   {
-    id: 'earth-pit',
+    id: 'earth-pit-monitoring',
+    iconType: 'activity',
     title: 'Earth Pit Monitoring System',
     description:
       'SOUKHYA developed the Intelligent Earth Pit Monitoring System (I-ES) to monitor and maintain the effectiveness of grounding (earthing) systems in electrical installations.',
     link: '/product',
-    badge: 'I-ES Platform',
-    status: 'Active Telemetry',
+    image: earthPitImg,
+    imageAlt: 'Earth Pit Monitoring System showing precision electrical grounding and telemetry sensor unit',
+  },
+  {
+    id: 'soukhya-vision',
+    iconType: 'scan-eye',
+    title: 'Soukhya Vision',
+    description:
+      'An AI-based video intelligence platform that transforms video data into actionable insights through real-time video analytics and intelligent incident detection, helping improve safety, security and operational efficiency.',
+    link: '/product#soukhya-vision',
+    image: soukhyaVisionImg,
+    imageSrcSet: `${soukhyaVisionImg720} 720w, ${soukhyaVisionImg} 1344w`,
+    imageSizes: '(max-width: 719px) 100vw, (max-width: 1179px) 50vw, 340px',
+    imageAlt: 'Soukhya Vision AI video intelligence platform showing smart CCTV detection and real-time analytics',
   },
   {
     id: 'digital-intelligence',
+    iconType: 'brain-circuit',
     title: 'Digital Intelligence',
     description:
       'Simple connectivity to actionable intelligence enables organizations to enhance operational efficiency, improve safety, reduce downtime, and achieve measurable digital transformation.',
     link: '/services',
-    badge: 'Industrial IoT',
-    status: 'Real-Time Insights',
+    image: digitalIntelImg,
+    imageAlt: 'Digital Intelligence operational analytics interface showing real-time IoT telemetry',
   },
   {
     id: 'digital-operation-center',
+    iconType: 'monitor-cog',
     title: 'Digital Operation Center',
     description:
-      'Integrated platform to source and manage hybrid infrastructure environment that helps to manage the public cloud.',
+      'An integrated platform to manage hybrid infrastructure environments and public cloud resources, helping organizations maintain better visibility and control over their IT infrastructure.',
     link: '/services',
-    badge: 'Cloud & Hybrid',
-    status: 'Unified Operations',
+    image: docImg,
+    imageAlt: 'Digital Operation Center enterprise hybrid infrastructure monitoring console',
   },
-];
-
-export const whyChooseSoukhya = [
-  { title: 'Full-Stack IoT Development', icon: 'code' },
-  { title: 'Industry-Specific Expertise', icon: 'industry' },
-  { title: 'Secure & Scalable IoT Architectures', icon: 'lock' },
-  { title: 'Compliance Management', icon: 'check' },
-  { title: 'AI & Data-Driven IoT Solutions', icon: 'chart' },
-  { title: 'Seamless Cloud & Edge Computing Integration', icon: 'cloud' },
-  { title: 'Proven Track Record', icon: 'trophy' },
-  { title: 'Rugged Industrial Design', icon: 'gear' },
-  { title: 'Customizable Solutions', icon: 'sliders' },
 ];

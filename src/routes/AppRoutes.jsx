@@ -1,26 +1,41 @@
-import React, { useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import MainLayout from '../layouts/MainLayout';
+import React, { useEffect, Suspense } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import MainLayout from '../components/layout/MainLayout';
 import { routeDefinitions } from './routeDefinitions';
-
-const NotFound = lazy(() => import('../pages/NotFound'));
 
 function PageRouteTracker() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      const targetId = hash.replace('#', '');
-      const timer = setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 120);
-      return () => clearTimeout(timer);
-    } else {
+    if (!hash) {
       window.scrollTo(0, 0);
+      return;
     }
+
+    const targetId = hash.replace('#', '');
+    let cancelled = false;
+    let attempts = 0;
+    let timerId;
+
+    // Retry briefly so lazy-loaded route chunks finish mounting before scrolling to #anchor
+    const tryScroll = () => {
+      if (cancelled) return;
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      if (attempts < 15) {
+        attempts += 1;
+        timerId = setTimeout(tryScroll, 80);
+      }
+    };
+
+    timerId = setTimeout(tryScroll, 80);
+    return () => {
+      cancelled = true;
+      clearTimeout(timerId);
+    };
   }, [pathname, hash]);
 
   return null;
@@ -36,7 +51,7 @@ const AppRoutes = () => {
             {routeDefinitions.map(({ path, Page }) => (
               <Route key={path} path={path} element={<Page />} />
             ))}
-            <Route path="*" element={<NotFound />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
       </MainLayout>
