@@ -42,7 +42,7 @@ export default function SEO({ title, description }) {
 
     const metadata = PAGE_METADATA[normalizedPath] || PAGE_METADATA['/'];
     const finalPageTitle = title || metadata.pageTitle;
-    const fullDocumentTitle = formatDocumentTitle(finalPageTitle);
+    const fullDocumentTitle = title ? formatDocumentTitle(finalPageTitle) : (metadata.seoTitle || formatDocumentTitle(finalPageTitle));
     const finalDescription = description || metadata.description;
     const canonicalPath = PAGE_METADATA[normalizedPath] ? normalizedPath : '/';
     const canonicalUrl = `${SITE_URL}${canonicalPath === '/' ? '/' : canonicalPath}`;

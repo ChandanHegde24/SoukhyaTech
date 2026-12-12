@@ -9,56 +9,62 @@ export const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/og-image.png`;
 export const PAGE_METADATA = {
   '/': {
     pageTitle: 'Home',
+    seoTitle: 'Soukhya Tech | IoT, IIoT, I-ES, Soukhya Vision & Managed IT',
     breadcrumbLabel: 'Home',
     description:
-      'Soukhya Tech delivers IoT and IIoT platforms, Intelligent Earth-Pit Monitoring System (I-ES), Soukhya Vision AI video intelligence, managed IT, cybersecurity, and cloud services.',
+      'Soukhya Tech delivers IoT and IIoT solutions, Intelligent Earth-Pit Monitoring System (I-ES), Soukhya Vision AI video analytics, Digital Intelligence, cloud, and managed IT services.',
     keywords:
-      'Soukhya Tech, IoT solutions, IIoT, I-ES earth-pit monitoring, Soukhya Vision, video intelligence platform, managed IT services, cybersecurity, Bangalore',
+      'Soukhya Tech, IoT, IIoT, Intelligent Earth-Pit Monitoring System, I-ES, Soukhya Vision, AI Video Analytics, Digital Intelligence, Cloud Services, Managed IT Services',
     type: 'WebPage',
   },
   '/services': {
     pageTitle: 'Services',
+    seoTitle: 'Managed IT, Security, Network & Cloud Services | Soukhya Tech',
     breadcrumbLabel: 'Services',
     description:
-      'Explore Soukhya Tech managed IT services: IT audit and advisory, managed security (SOC), network monitoring, multi-cloud lifecycle management, and remote monitoring.',
+      'Enterprise managed IT services by Soukhya Tech: IT audit and advisory, managed security (SOC), network operations, cloud services, and 24/7 remote monitoring.',
     keywords:
-      'IT audit and advisory, managed security services, SOC monitoring, managed network services, managed cloud services, remote monitoring and management',
+      'Managed IT Services, Cloud Services, IT Audit and Advisory, Managed Security Services, Managed Network Services, Remote Monitoring, Digital Operation Center, Soukhya Tech',
     type: 'CollectionPage',
   },
   '/solutions': {
     pageTitle: 'Solutions',
+    seoTitle: 'Custom IoT, IIoT & Smart Systems Solutions | Soukhya Tech',
     breadcrumbLabel: 'Solutions',
     description:
-      'Custom IoT and IIoT solutions for connected industries, responsive smart systems, and durable data center infrastructure engineered by Soukhya Tech.',
+      'Custom IoT and IIoT engineering for connected industries, intelligent smart systems, digital intelligence workflows, and data center solutions by Soukhya Tech.',
     keywords:
-      'custom IoT solutions, IIoT engineering, smart systems, edge computing, data center solutions, connected industries',
+      'IoT Solutions, IIoT Engineering, Digital Intelligence, Smart Systems, Connected Industries, Edge Gateways, Data Center Solutions, Soukhya Tech',
     type: 'CollectionPage',
   },
   '/product': {
     pageTitle: 'Product',
+    seoTitle: 'I-ES Earth-Pit Monitoring & Soukhya Vision AI | Soukhya Tech',
     breadcrumbLabel: 'Product',
     description:
-      'Discover Soukhya Tech products: Intelligent Earth-Pit Monitoring System (I-ES) for 24x7 electrical grounding safety and Soukhya Vision AI-based video intelligence platform.',
+      'Explore Soukhya Tech products: Intelligent Earth-Pit Monitoring System (I-ES) for 24x7 grounding safety and Soukhya Vision for real-time AI video analytics.',
     keywords:
-      'Intelligent Earth-Pit Monitoring System, I-ES, earth pit resistance monitoring, Soukhya Vision, AI video intelligence platform, video analytics',
+      'Intelligent Earth-Pit Monitoring System, I-ES, Soukhya Vision, AI Video Analytics, Video Intelligence Platform, Earth Pit Monitoring, Soukhya Tech',
     type: 'CollectionPage',
   },
   '/about': {
     pageTitle: 'About',
+    seoTitle: 'About Soukhya Tech | IoT & Digital Operations Engineering',
     breadcrumbLabel: 'About',
     description:
-      'Learn how Soukhya Tech unites IoT devices, edge telemetry, decision intelligence, and enterprise IT operations for measurable digital transformation.',
+      'Discover how Soukhya Tech unites IoT devices, edge telemetry, Digital Intelligence, and managed IT operations to build safer, smarter enterprises.',
     keywords:
-      'about Soukhya Tech, IoT mission, IIoT vision, connected future, industrial engineering Bangalore',
+      'About Soukhya Tech, IoT Engineering, IIoT, Digital Intelligence, Managed IT Services, Connected Infrastructure, Bangalore',
     type: 'AboutPage',
   },
   '/contact': {
     pageTitle: 'Contact',
+    seoTitle: 'Contact Soukhya Tech | IoT, I-ES & Soukhya Vision Enquiry',
     breadcrumbLabel: 'Contact',
     description:
-      'Contact Soukhya Tech in Bangalore for I-ES earth-pit monitoring, Soukhya Vision video intelligence, custom IoT engineering, and managed IT services.',
+      'Contact Soukhya Tech in Bangalore for Intelligent Earth-Pit Monitoring System (I-ES), Soukhya Vision AI video analytics, IoT solutions, cloud, and managed IT services.',
     keywords:
-      'contact Soukhya Tech, Bangalore IoT company, I-ES enquiry, Soukhya Vision enquiry, managed IT consultation',
+      'Contact Soukhya Tech, I-ES Enquiry, Soukhya Vision Enquiry, IoT Solutions Bangalore, Cloud Services, Managed IT Services',
     type: 'ContactPage',
   },
 };
@@ -89,6 +95,8 @@ export function buildStructuredDataGraph(normalizedPath, metadata, fullTitle, ca
       url: `${SITE_URL}/`,
       logo: LOGO_URL,
       image: DEFAULT_SOCIAL_IMAGE,
+      description:
+        'Soukhya Tech delivers IoT and IIoT engineering, Intelligent Earth-Pit Monitoring System (I-ES), Soukhya Vision AI video analytics, Digital Intelligence, cloud services, and managed IT operations.',
       email: contactInfo.email,
       telephone: contactInfo.phone,
       sameAs: Object.values(socialLinks),
@@ -113,6 +121,7 @@ export function buildStructuredDataGraph(normalizedPath, metadata, fullTitle, ca
       '@id': websiteId,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
+      inLanguage: 'en-US',
       publisher: { '@id': orgId },
     },
     {
@@ -121,6 +130,12 @@ export function buildStructuredDataGraph(normalizedPath, metadata, fullTitle, ca
       name: fullTitle,
       description: metadata.description,
       url: canonicalUrl,
+      inLanguage: 'en-US',
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: DEFAULT_SOCIAL_IMAGE,
+      },
+      ...(normalizedPath !== '/' ? { breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` } } : {}),
       isPartOf: { '@id': websiteId },
       about: { '@id': orgId },
     },
@@ -156,6 +171,7 @@ export function buildStructuredDataGraph(normalizedPath, metadata, fullTitle, ca
         '@id': `${SITE_URL}/product#ies`,
         name: 'Intelligent Earth-Pit Monitoring System (I-ES)',
         category: 'Electrical Grounding Monitoring System',
+        image: DEFAULT_SOCIAL_IMAGE,
         description:
           '24x7 monitoring system for electrical grounding installations that tracks earth pit resistance, current, and voltage parameters and provides early warnings and alerts.',
         brand: { '@type': 'Brand', name: SITE_NAME },
@@ -167,6 +183,7 @@ export function buildStructuredDataGraph(normalizedPath, metadata, fullTitle, ca
         '@id': `${SITE_URL}/product#soukhya-vision`,
         name: 'Soukhya Vision',
         category: 'AI-Based Video Intelligence Platform',
+        image: DEFAULT_SOCIAL_IMAGE,
         description:
           'AI-powered video intelligence solution delivering real-time video analytics, event and incident detection, people and crowd analytics, vehicle intelligence, operational insights, safety compliance, and centralized management.',
         brand: { '@type': 'Brand', name: SITE_NAME },

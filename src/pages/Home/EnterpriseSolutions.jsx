@@ -149,6 +149,10 @@ export default function EnterpriseSolutions() {
                     key={activeSolution.id}
                     src={activeSolution.img}
                     alt={activeSolution.title}
+                    width="960"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
                     className="solution-visual-stage__image"
                     initial={reduceMotion ? false : {
                       opacity: 0,

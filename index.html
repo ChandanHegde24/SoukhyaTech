@@ -5,24 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary Meta -->
-    <title>Home | Soukhya Tech</title>
+    <title>Soukhya Tech | IoT, IIoT, I-ES, Soukhya Vision &amp; Managed IT</title>
     <script>
       (function () {
         var titles = {
-          '/': 'Home',
-          '/services': 'Services',
-          '/solutions': 'Solutions',
-          '/about': 'About',
-          '/product': 'Product',
-          '/contact': 'Contact'
+          '/': 'Soukhya Tech | IoT, IIoT, I-ES, Soukhya Vision & Managed IT',
+          '/services': 'Managed IT, Security, Network & Cloud Services | Soukhya Tech',
+          '/solutions': 'Custom IoT, IIoT & Smart Systems Solutions | Soukhya Tech',
+          '/about': 'About Soukhya Tech | IoT & Digital Operations Engineering',
+          '/product': 'I-ES Earth-Pit Monitoring & Soukhya Vision AI | Soukhya Tech',
+          '/contact': 'Contact Soukhya Tech | IoT, I-ES & Soukhya Vision Enquiry'
         };
         var pathname = window.location.pathname.replace(/\/$/, '') || '/';
         if (titles[pathname]) {
-          document.title = titles[pathname] + ' | Soukhya Tech';
+          document.title = titles[pathname];
         }
       })();
     </script>
-    <meta name="description" content="Soukhya Tech delivers secure IoT and IIoT solutions, managed IT, cybersecurity, cloud, and digital operations services for connected industries." />
+    <meta name="description" content="Soukhya Tech delivers IoT and IIoT solutions, Intelligent Earth-Pit Monitoring System (I-ES), Soukhya Vision AI video analytics, Digital Intelligence, cloud, and managed IT services." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://soukhyatech.com/" />
 
@@ -31,8 +31,8 @@
     <meta property="og:url" content="https://soukhyatech.com/" />
     <meta property="og:site_name" content="Soukhya Tech" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="IoT, IIoT &amp; Managed IT Solutions for Connected Industries | Soukhya Tech" />
-    <meta property="og:description" content="Secure IoT, IIoT, managed IT, cybersecurity, cloud, and digital operations solutions for connected industries." />
+    <meta property="og:title" content="Soukhya Tech | IoT, IIoT, I-ES, Soukhya Vision &amp; Managed IT" />
+    <meta property="og:description" content="Soukhya Tech delivers IoT and IIoT solutions, Intelligent Earth-Pit Monitoring System (I-ES), Soukhya Vision AI video analytics, Digital Intelligence, cloud, and managed IT services." />
     <meta property="og:image" content="https://soukhyatech.com/og-image.png" />
     <meta property="og:image:secure_url" content="https://soukhyatech.com/og-image.png" />
     <meta property="og:image:type" content="image/png" />
@@ -43,8 +43,8 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://soukhyatech.com/" />
-    <meta name="twitter:title" content="IoT, IIoT &amp; Managed IT Solutions | Soukhya Tech" />
-    <meta name="twitter:description" content="Secure technology solutions for connected industries." />
+    <meta name="twitter:title" content="Soukhya Tech | IoT, IIoT, I-ES, Soukhya Vision &amp; Managed IT" />
+    <meta name="twitter:description" content="Soukhya Tech delivers IoT and IIoT solutions, Intelligent Earth-Pit Monitoring System (I-ES), Soukhya Vision AI video analytics, Digital Intelligence, cloud, and managed IT services." />
     <meta name="twitter:image" content="https://soukhyatech.com/og-image.png" />
     <meta name="twitter:image:alt" content="Soukhya Tech Logo" />
 
@@ -63,10 +63,21 @@
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Performance: DNS Prefetch & Preconnect for Google Fonts -->
+    <!-- Performance: Non-render-blocking Preconnect & Async Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      />
+    </noscript>
 
     <!-- Performance: Preload Above-the-Fold LCP Hero Poster -->
     <link rel="preload" as="image" href="/hero-poster.webp" type="image/webp" fetchpriority="high" />
@@ -84,20 +95,46 @@
     <script id="soukhya-ld-json" type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Soukhya Tech",
-      "url": "https://soukhyatech.com/",
-      "logo": "https://soukhyatech.com/logo.png",
-      "image": "https://soukhyatech.com/og-image.png",
-      "description": "Soukhya Tech delivers secure IoT and IIoT solutions, managed IT, cybersecurity, cloud, and digital operations services for connected industries.",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+91-97317-47999",
-        "contactType": "sales",
-        "email": "sales@soukhyatech.com",
-        "areaServed": "IN",
-        "availableLanguage": ["English"]
-      }
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://soukhyatech.com/#organization",
+          "name": "Soukhya Tech",
+          "url": "https://soukhyatech.com/",
+          "logo": "https://soukhyatech.com/logo.png",
+          "image": "https://soukhyatech.com/og-image.png",
+          "description": "Soukhya Tech delivers IoT and IIoT engineering, Intelligent Earth-Pit Monitoring System (I-ES), Soukhya Vision AI video analytics, Digital Intelligence, cloud services, and managed IT operations.",
+          "email": "sales@soukhyatech.com",
+          "telephone": "+91 97317 47999",
+          "sameAs": [
+            "https://www.linkedin.com/company/soukhya-tech",
+            "https://www.instagram.com/soukhyatech"
+          ],
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "713, 19th cross",
+            "addressLocality": "Bangalore",
+            "postalCode": "560098",
+            "addressCountry": "IN"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91 97317 47999",
+            "contactType": "sales",
+            "email": "sales@soukhyatech.com",
+            "areaServed": "IN",
+            "availableLanguage": ["English"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://soukhyatech.com/#website",
+          "name": "Soukhya Tech",
+          "url": "https://soukhyatech.com/",
+          "inLanguage": "en-US",
+          "publisher": { "@id": "https://soukhyatech.com/#organization" }
+        }
+      ]
     }
     </script>
   </head>

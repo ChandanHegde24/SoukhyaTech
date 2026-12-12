@@ -46,7 +46,7 @@ const AppRoutes = () => {
     <Router>
       <PageRouteTracker />
       <MainLayout>
-        <Suspense fallback={<div className="page-route-fallback" style={{ minHeight: '60vh' }} aria-hidden="true" />}>
+        <Suspense fallback={<div className="page-route-fallback" style={{ minHeight: '100vh' }} aria-hidden="true" />}>
           <Routes>
             {routeDefinitions.map(({ path, Page }) => (
               <Route key={path} path={path} element={<Page />} />

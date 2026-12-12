@@ -104,7 +104,7 @@ export default function CoreTechnologyCards() {
                   alt={item.imageAlt}
                   className="core-tech-card__image"
                   decoding="async"
-                  fetchPriority="low"
+                  fetchpriority="low"
                   width="640"
                   height="360"
                 />

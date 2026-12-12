@@ -1,4 +1,5 @@
 import { useLayoutEffect, useEffect } from 'react';
+import { PAGE_METADATA } from '../constants/seo';
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
@@ -21,14 +22,20 @@ export const formatDocumentTitle = (title) => {
 };
 
 /**
- * Custom hook to dynamically update document.title synchronously before paint.
- * Ensures instant browser tab title updates without showing previous titles during navigation.
+ * Custom hook to keep document.title synchronized with canonical SEO route metadata.
+ * Prevents short route prefixes from overwriting full SEO titles on lazy page mount.
  *
- * @param {string} title - Page title prefix or full title
+ * @param {string} title - Fallback page title prefix or full title
  */
 export function useDocumentTitle(title) {
   useIsomorphicLayoutEffect(() => {
-    if (title) {
+    const rawPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+    const normalizedPath = rawPath.length > 1 && rawPath.endsWith('/') ? rawPath.slice(0, -1) : rawPath;
+    const seoTitle = PAGE_METADATA[normalizedPath]?.seoTitle;
+
+    if (seoTitle) {
+      document.title = seoTitle;
+    } else if (title) {
       document.title = formatDocumentTitle(title);
     }
   }, [title]);

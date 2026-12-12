@@ -16,7 +16,7 @@ export default function EngineeringDnaVisual({ steps = engineeringDnaSteps }) {
               <span className="dna-step__num" style={{ color: s.color }}>{s.num}</span>
               <span className="dna-step__dot" style={{ background: s.color }} />
             </div>
-            <h4 className="dna-step__title">{s.title}</h4>
+            <h3 className="dna-step__title">{s.title}</h3>
             <p className="dna-step__desc">{s.desc}</p>
             {idx < steps.length - 1 && (
               <span className="dna-step__arrow" aria-hidden="true">→</span>

@@ -63,7 +63,7 @@ export default function Footer() {
           <div className="footer__nav-cols">
             {footerNavigation.map((group) => (
               <div key={group.label} className="footer__col">
-                <h4 className="footer__col-heading">{group.label}</h4>
+                <h3 className="footer__col-heading">{group.label}</h3>
                 <ul className="footer__col-links">
                   {group.links.map(({ to, label }) => (
                     <li key={label}>
