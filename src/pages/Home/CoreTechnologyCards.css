@@ -1,0 +1,333 @@
+/* ============================================================
+   CORE TECHNOLOGY MODULES — Uniform 4-Card Showcase
+   Original 16:9 Product & Solution Visuals + Hover Top Accent Line
+   ============================================================ */
+
+.core-tech-section {
+  position: relative;
+  width: 100%;
+  background-color: var(--ice-white, #EFF5FB);
+  background-image:
+    radial-gradient(circle at 12% 40%, rgba(53, 99, 255, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 88% 60%, rgba(24, 200, 232, 0.04) 0%, transparent 45%),
+    linear-gradient(90deg, rgba(53, 99, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(rgba(53, 99, 255, 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  padding: clamp(48px, 5vw, 68px) 0;
+  border-bottom: 1px solid var(--soft-border);
+  overflow: hidden;
+}
+
+.core-tech-container {
+  width: 100%;
+  max-width: var(--container-wide);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
+/* ── Desktop 4-Column Equal-Width Grid ── */
+.core-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.5vw, 22px);
+  align-items: stretch;
+}
+
+/* ── Uniform Technology Card ── */
+.core-tech-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--pure-white, #FFFFFF);
+  border-radius: 16px;
+  border: 1px solid rgba(24, 43, 98, 0.1);
+  box-shadow:
+    0 4px 16px rgba(8, 20, 38, 0.04),
+    0 1px 3px rgba(8, 20, 38, 0.025);
+  overflow: hidden;
+  transition:
+    transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Top Horizontal Accent Line: Hidden by Default, Left-to-Right Reveal on Hover ── */
+.core-tech-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--electric-blue, #3563FF) 0%, var(--aurora-cyan, #18C8E8) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  z-index: 4;
+  pointer-events: none;
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease;
+}
+
+.core-tech-card:hover,
+.core-tech-card:focus-within {
+  transform: translateY(-3px);
+  border-color: rgba(53, 99, 255, 0.28);
+  box-shadow:
+    0 14px 32px rgba(24, 43, 98, 0.09),
+    0 2px 8px rgba(53, 99, 255, 0.06);
+}
+
+.core-tech-card:hover::before,
+.core-tech-card:focus-within::before {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* ── Fixed 16:9 Image Container (Consistent Dimensions Across All 4 Cards) ── */
+.core-tech-card__visual-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--midnight-navy, #081426);
+  border-bottom: 1px solid rgba(24, 43, 98, 0.08);
+  flex-shrink: 0;
+}
+
+.core-tech-card__image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.core-tech-card:hover .core-tech-card__image {
+  transform: scale(1.02);
+}
+
+.core-tech-card__visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 20, 38, 0) 65%, rgba(8, 20, 38, 0.14) 100%);
+  pointer-events: none;
+}
+
+/* ── Card Body & Uniform Typography ── */
+.core-tech-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+
+.core-tech-card__header-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  margin: 0 0 10px;
+}
+
+.core-tech-card__icon-box {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(53, 99, 255, 0.08);
+  border: 1px solid rgba(53, 99, 255, 0.18);
+  color: var(--electric-blue, #3563FF);
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease;
+}
+
+.core-tech-card__icon-box--activity {
+  background: rgba(25, 184, 121, 0.1);
+  border-color: rgba(25, 184, 121, 0.24);
+  color: var(--emerald-green, #19B879);
+}
+
+.core-tech-card__icon-box--brain-circuit {
+  background: rgba(53, 99, 255, 0.09);
+  border-color: rgba(53, 99, 255, 0.22);
+  color: var(--electric-blue, #3563FF);
+}
+
+.core-tech-card__icon-box--monitor-cog {
+  background: rgba(24, 43, 98, 0.08);
+  border-color: rgba(24, 43, 98, 0.18);
+  color: var(--royal-indigo, #182B62);
+}
+
+.core-tech-card__icon-box--scan-eye {
+  background: rgba(24, 200, 232, 0.11);
+  border-color: rgba(24, 200, 232, 0.28);
+  color: var(--aurora-cyan, #18C8E8);
+}
+
+.core-tech-card:hover .core-tech-card__icon-box--activity {
+  background: rgba(25, 184, 121, 0.15);
+  border-color: rgba(25, 184, 121, 0.42);
+}
+
+.core-tech-card:hover .core-tech-card__icon-box--brain-circuit {
+  background: rgba(53, 99, 255, 0.14);
+  border-color: rgba(53, 99, 255, 0.38);
+}
+
+.core-tech-card:hover .core-tech-card__icon-box--monitor-cog {
+  background: rgba(53, 99, 255, 0.12);
+  border-color: rgba(53, 99, 255, 0.32);
+  color: var(--electric-blue, #3563FF);
+}
+
+.core-tech-card:hover .core-tech-card__icon-box--scan-eye {
+  background: rgba(24, 200, 232, 0.18);
+  border-color: rgba(24, 200, 232, 0.45);
+}
+
+.core-tech-card__title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--royal-indigo, #182B62);
+  text-transform: none;
+}
+
+.core-tech-card__title a {
+  display: block;
+  color: var(--royal-indigo, #182B62);
+  text-decoration: none;
+  text-transform: none;
+  transition: color 220ms ease;
+}
+
+.core-tech-card__title a:hover,
+.core-tech-card:hover .core-tech-card__title a {
+  color: var(--electric-blue, #3563FF);
+}
+
+.core-tech-card__description {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.58;
+  color: var(--slate-text, #454B5D);
+  max-width: 100%;
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+/* ── Footer & Uniform Learn More CTA Button ── */
+.core-tech-card__footer {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.core-tech-card__cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  min-width: 146px;
+  padding: 0 18px;
+  border-radius: var(--btn-radius-sm, 10px);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #FFFFFF !important;
+  background-color: #3563FF !important;
+  background-image: none !important;
+  border: 1px solid #3563FF !important;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(53, 99, 255, 0.2);
+  transition:
+    background-color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.core-tech-card__cta-btn span,
+.core-tech-card__cta-btn svg {
+  color: inherit !important;
+}
+
+.core-tech-card__cta-arrow {
+  flex-shrink: 0;
+  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.core-tech-card__cta-btn:hover {
+  background-color: #18C8E8 !important;
+  border-color: #18C8E8 !important;
+  color: #081426 !important;
+  box-shadow: 0 6px 18px rgba(24, 200, 232, 0.28);
+}
+
+.core-tech-card__cta-btn:hover .core-tech-card__cta-arrow {
+  transform: translateX(3px);
+}
+
+.core-tech-card__cta-btn:active {
+  background-color: #182B62 !important;
+  border-color: #182B62 !important;
+  color: #FFFFFF !important;
+}
+
+.core-tech-card__cta-btn:focus-visible {
+  outline: 2px solid #18C8E8 !important;
+  outline-offset: 3px !important;
+}
+
+/* ── Tablet & Compact Laptop (720px - 1179px): balanced 2-column grid ── */
+@media (max-width: 1179px) and (min-width: 720px) {
+  .core-tech-section {
+    padding: 48px 0;
+  }
+
+  .core-tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* ── Mobile (<= 719px): balanced single-column layout ── */
+@media (max-width: 719px) {
+  .core-tech-section {
+    padding: 36px 0;
+  }
+
+  .core-tech-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .core-tech-card__header-row {
+    min-height: 38px;
+  }
+
+  .core-tech-card__footer {
+    padding-top: 16px;
+  }
+}

@@ -37,6 +37,7 @@ export const socialLinks = {
 export const inquiryTypes = [
   'Custom IoT / IIoT Engineering',
   'Intelligent Earth Pit Monitoring System (I-ES)',
+  'Soukhya Vision',
   'Managed Security Services',
   'Managed Network Services',
   'Managed Cloud Services',

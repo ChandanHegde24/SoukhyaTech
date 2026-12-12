@@ -1,7 +1,8 @@
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { contactInfo } from '../../data/contact';
+import { EASE_OUT_EXPO, useSafeInView } from '../../utils/motion';
 import './CTA.css';
 
 export default function CTA({
@@ -16,8 +17,8 @@ export default function CTA({
   secondaryLabel = 'Explore Solutions',
   secondaryTo = '/solutions',
 }) {
-  const ref    = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-8% 0px' });
+  const ref = useRef(null);
+  const { isVisible, reduceMotion } = useSafeInView(ref);
 
   const pLabel = primaryAction?.label || primaryLabel;
   const pTo    = primaryAction?.to || primaryTo;
@@ -34,9 +35,9 @@ export default function CTA({
         <div className="cta-section__header-group">
           <motion.div
             className="cta-section__eyebrow"
-            initial={{ opacity: 0, y: -6 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.4 }}
+            initial={reduceMotion ? false : { opacity: 0, y: -6 }}
+            animate={isVisible ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: reduceMotion ? 0 : 0.35, ease: EASE_OUT_EXPO }}
           >
             <span>{eyebrow}</span>
           </motion.div>
@@ -44,18 +45,18 @@ export default function CTA({
           <motion.h2
             id="cta-title"
             className="cta-section__heading"
-            initial={{ opacity: 0, y: 14 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={isVisible ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: reduceMotion ? 0 : 0.07, duration: reduceMotion ? 0 : 0.55, ease: EASE_OUT_EXPO }}
           >
             {heading}
           </motion.h2>
 
           <motion.p
             className="cta-section__desc"
-            initial={{ opacity: 0, y: 10 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.16, duration: 0.5 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={isVisible ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: reduceMotion ? 0 : 0.14, duration: reduceMotion ? 0 : 0.45, ease: EASE_OUT_EXPO }}
           >
             {desc}
           </motion.p>
@@ -63,9 +64,9 @@ export default function CTA({
 
         <motion.div
           className="cta-section__actions-group"
-          initial={{ opacity: 0, y: 12 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.24, duration: 0.5 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: reduceMotion ? 0 : 0.2, duration: reduceMotion ? 0 : 0.48, ease: EASE_OUT_EXPO }}
         >
           <div className="cta-section__btn-row">
             <Link to={pTo} className="btn cta-btn-primary">
